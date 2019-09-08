@@ -63,7 +63,7 @@ We will be using python 3. Python 3 may already be setup on your machine but not
 
 Create your project using the command:
 
-``bash
+```bash
    $/> mkvirtualenv --python=/usr/bin/python3.6 multimode_sensor_platform
    Running virtualenv with interpreter /usr/bin/python3.6
    Using base prefix '/usr'
