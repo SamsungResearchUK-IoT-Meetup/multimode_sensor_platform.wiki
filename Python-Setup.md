@@ -28,7 +28,7 @@ For this we have created a **virtual environment** directory where our projects 
 First create a directory to hold your virtual environments:
 
 ```bash
-   $/> mkdir virutal env
+   $/> mkdir virutalenv
 ```
 
 In your **.bashrc** file add the following lines. Make sure you replace **<your-home-dir>** with the home dir on your machine.
