@@ -3,6 +3,18 @@ Welcome to the setup guide for python on the Multimode Sensor Platform. This gui
 
 First lets make sure you have the tools and libraries for creating your virtual environment. 
 
+## Prerequisites
+We assume you are running a typical linux distribution. We are using:
+* Linux Ubuntu Xenial 16.04 or later.
+* Default Python 2.7.12 (on Ubuntu 16.04)
+* Python 3 installed on your machine. You can check this with:
+
+```bash
+   $\>  /usr/bin/python3.6 --version
+   Python 3.6.9
+```
+
+
 ## Installing Your Virtual Environment
 To install your virtual environment tools do:
 
@@ -45,4 +57,6 @@ Now make sure all this works. Run your **.bashrc** file again with:
    $/> source .bashrc
 ```
 
-
+## Creating Your Virtual Environment
+Now you have everything installed and setup to create your python virtual environment. Lets create a project to hold all your work and set a specific python version for the project. 
+We will be using python 3. Python 3 may already be setup on your machine but not active and used.
