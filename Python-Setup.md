@@ -59,4 +59,32 @@ Now make sure all this works. Run your **.bashrc** file again with:
 
 ## Creating Your Virtual Environment
 Now you have everything installed and setup to create your python virtual environment. Lets create a project to hold all your work and set a specific python version for the project. 
-We will be using python 3. Python 3 may already be setup on your machine but not active and used.
+We will be using python 3. Python 3 may already be setup on your machine but not active and used. You can check this in our **prerequisites** section above.
+
+Create your project using the command:
+
+``bash
+   $/> mkvirtualenv --python=/usr/bin/python3.6 multimode_sensor_platform
+   Running virtualenv with interpreter /usr/bin/python3.6
+   Using base prefix '/usr'
+   New python executable in /home/nherriot/virtalenv/multimode_sensor_platform/bin/python3.6
+   Also creating executable in /home/nherriot/virtalenv/multimode_sensor_platform/bin/python
+   Installing setuptools, pkg_resources, pip, wheel...done.
+   virtualenvwrapper.user_scripts creating /home/nherriot/virtalenv/multimode_sensor_platform/bin/predeactivate
+   virtualenvwrapper.user_scripts creating /home/nherriot/virtalenv/multimode_sensor_platform/bin/postdeactivate
+   virtualenvwrapper.user_scripts creating /home/nherriot/virtalenv/multimode_sensor_platform/bin/preactivate
+   virtualenvwrapper.user_scripts creating /home/nherriot/virtalenv/multimode_sensor_platform/bin/postactivate
+   virtualenvwrapper.user_scripts creating /home/nherriot/virtalenv/multimode_sensor_platform/bin/get_env_details
+   (multimode_sensor_platform) nherriot@Zenbook-UX32A ~/virtalenv/multimode_sensor_platform $
+```
+
+You should notice that you have an '**active**' virtual environment. In the shell output it will show that your virtual environment is called **(multimode_sensor_platform)**. You can check python is now at version 3.6 and being run from inside your new project directory by typing the python --version command and using the '**which**' command like:
+
+```bash
+   (multimode_sensor_platform) nherriot@Zenbook-UX32A ~/virtalenv/multimode_sensor_platform $ python --version
+   Python 3.6.9
+   (multimode_sensor_platform) nherriot@Zenbook-UX32A ~/virtalenv/multimode_sensor_platform $ which python
+   /home/nherriot/virtalenv/multimode_sensor_platform/bin/python
+```
+
+Now you are set to go! :-) 
