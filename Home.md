@@ -1,1 +1,1 @@
-# Welcome to the Multimode Sensor Platform WiKi!
+# Welcome to the Multimode Sensor Platform
