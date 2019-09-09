@@ -22,13 +22,13 @@ Before you start setting up the microwebserver environment make sure your pyboar
 To find out which version is on your pyboard you can follow these steps:
 
 ### 1. Using firmware with threading
-First make sure which firmware version runs on your pyboard D. To do this, you can type this command into the repl
-> 
+First make sure which firmware version runs on your pyboard D. To do this, you can type this command into the REPL:
+ 
     import os
     os.uname()
 
 You should see an output like this
->
+
     (sysname='pyboard', nodename='pyboard', release='1.10.0', version='v1.10-182-gd43a2d351 on 2019-01-)
 
 The release will tell you which firmware is currently running on the pyboard.
@@ -42,10 +42,13 @@ Simply type **pyb.bootloader()** into the comand line of your console and follow
 Your pyboard D is in dfu-mode, when you see the RGB-LED flashing red every second.
 
 ### 2. Installing the MicroWebserver on pyboardD
-To get you up and running with the Mulitmode sensor platform, firstly you need to setup the [MicroWebserver]()
-You can put the software onto your pyboard D with simply copying the [folder]() to your 'PYBFLASH'
+To get you up and running with the Mulitmode sensor platform, firstly you need to setup the [MicroWebserver](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/tree/master/microserver/web)
+You can put the software onto your pyboard D with simply copying the files to your **PYBFLASH**
 
-Now you have to make sure to run the 
+Now you have to make sure to start the MicroWebserver by typing into the REPL:
+
+    import microWebSrv
+    import start
 
 The software for the microwebserver that goes on the pyboard D can be found [here]()
 
