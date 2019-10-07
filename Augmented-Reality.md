@@ -7,7 +7,7 @@ An IoT device with a '**marker**' will allow the phone to track and render some 
 ## System Requirements
 This demo requires the microWebSrv to serve an A-Frame HTML page via a HTTPS session. The basic version of the demo only exposes a web serve running HTTP, if you are following the basic setup you will need to [run NGINX](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Setup-NGINX-HTTPS-to-HTTP-Proxy) on your local machine to act as a HTTPS proxy. 
  
-### Steps To Use AR
+## Steps To Use AR
 * First follow [setup instructions](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki) to get the software running on the pyboard 'D'.
 * As mentioned above [install and setup NGINX](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki) on your local machine. At the time of writing the HTTPS code base has a few issues with it. So simply for demo's we will use NGINX as a HTTPS proxy.
 * Run the microWbeSrv up with the command >>> import start on your pyboard 'D'.
@@ -37,6 +37,26 @@ Connected on IP: 192.168.110.210
 ![AR Screen Shot](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/assets/screenshots/AR-screenshot.png)
 
 * There are other example files to view which are ARindex.html, ARdemo.html and ARtest-no-tracking.html.
+
+## Augmented Reality Code
+The code for the AR display is in [urls.py](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/microserver/urls.py) which has the function **_httpHandlerARGet(httpClient, httpResponse): ** used to handle a request to the URL path **/AR**.
+
+The function first gathers sensor data to populate strings in function calls. So for 'temperature' we would see:
+
+```python
+    temperature = humidityTemperature.temperature()
+    valueTemperature = ' "Temperature value: {}" '.format(temperature)
+    print("** The Temperature value is: {} ** ".format(valueTemperature))
+```
+The function then creates HTML content using AR-Frame which generates an AR scene on supporting browsers. The HTML content gets populated with the strings before sent back on the HTTPS GET request, which happens on line 211.
+
+The function then http write response object and calls the WriteResponseOK method:
+
+```python
+httpResponse.WriteResponseOk(headers	= None,
+                                  contentType	= "text/html",contentCharset = "UTF-8",
+                                  content 		 = content)
+```
 
 
 
