@@ -120,6 +120,34 @@ First open the start.py file in your favorite text editor and replace the line 1
 with your own WiFi SSID nad WiFi password. Make sure you save the file to the board and restart your pyboard.
 Now open your pyboard REPL and import start.py. You should see the following:
 
+```python
+$/> repl
+Entering REPL. Use Control-X to exit.
+>
+MicroPython v1.11-328-gd96391a-dirty on 2019-09-23; PYBD-SF2W with STM32F722IEK
+Type "help()" for more information.
+>>> 
+>>> import start
+WiFi Manager bringing up wlan interface.
+Trying to connect to SSID: Samsung-test
+Retrying to connect. Trying 0 of 5's
+Retrying to connect. Trying 1 of 5's
+Retrying to connect. Trying 2 of 5's
+WiFi Manager is now monitoring the connection
+We have a WiFi connection. Bringing up web server
+
+To disconnect first import all objects from start.py: '>>> from start import * ' 
+Then to disconnect do: '>>> myWifi.disconnect()' at your repl prompt
+
+DEBUG:microWebSrv:New thread started for Function: <bound_method> and with arguments: ()
+*** Server now running! ***
+>>> DEBUG:microWebSrv:Server Process is now started. About to accept SOCKET incoming connections
+Connected on IP: 192.168.43.127
+```
+
+Please note, the IP address will be dependant on your WiFi hotspot. To check the web server is up and running open your browser (which must be on the same WiFi hotspot) and navigate to port 8000.
+e.g. on this pyboard instance I would navigate to the following URL:
+**http://192.168.43.127:8000/**
 
 
 
