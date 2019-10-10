@@ -32,6 +32,14 @@ You should see an output like this
     (sysname='pyboard', nodename='pyboard', release='1.10.0', version='v1.10-182-gd43a2d351 on 2019-01-)
 
 The release will tell you which firmware is currently running on the pyboard.
+Check that your firmware supports threading. To do this try and import _thread on the REPL prompt:
+
+```bash
+   >>> import _thread
+```
+If you get an error with **ImportError: no module named '_thread'** continue with the section on updating your firmware.
+
+#### Updating Firmware
 If the firmware which runs on the pybaord doesn't support threating yet, you can download this [firmware image](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/tree/master/firmware) and install it onto your pyboard following these instructions: [Firmware-upgrade](https://github.com/micropython/micropython/wiki/Pyboard-Firmware-Update)
     
 The MicroPython pyboard D doesn't need to be put manually into the dfu mode for upgrading the firmware.
