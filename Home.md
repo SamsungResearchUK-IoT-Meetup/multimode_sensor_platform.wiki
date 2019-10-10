@@ -50,15 +50,77 @@ Simply type **pyb.bootloader()** into the comand line of your console and follow
 Your pyboard D is in dfu-mode, when you see the RGB-LED flashing red every second.
 
 ### 2. Installing the MicroWebserver on pyboardD
-To get you up and running with the Mulitmode sensor platform, firstly you need to setup the [MicroWebserver](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/tree/master/microserver/web)
-You can put the software onto your pyboard D with simply copying the files to your **PYBFLASH**
+To get you up and running with the Mulitmode sensor platform you need to do the following:
+* clone the repo and navigate to the /microserver folder;
+* copy files to the board;
+* restart the board to ensure the new files are read by the microcontroller; and
+* import the start.py file from the repl.
 
-Now you have to make sure to start the MicroWebserver by typing into the REPL:
+The steps are explained in detail:
 
-    import microWebSrv
-    import start
+#### 1.Clone The Repo
+Clone this repo into your work environmnet:
 
-The software for the microwebserver that goes on the pyboard D can be found [here]()
+```bash
+   $/> git clone https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform.git
+```
+You should see folders within the multimode_sensor_platform/ directory for assets, docs, firmware, microserver and tests.
+
+#### 2. Copy Files To Pyboard
+If you have installed **rshell** you can simply copy the files from the /microserver folder into /flash/.
+If you are doing this from your terminal you need to copy the files into /media/**<USER NAME>**/PYBFLASH/
+
+Your Pyboard should have the following files on it:
+
+```bash
+/media/<USER NAME>/PYBFLASH$ ls -l
+total 8
+-rw-r--r-- 1 366 Jun  7 15:17 boot.py
+-rw-r--r-- 1 27 Jul 10 16:49 main.py
+-rw-r--r-- 1 2786 Jan  1  2015 pybcdc.inf
+-rw-r--r-- 1 1727 Apr 17 16:27 README.md
+-rw-r--r-- 1 698 Mar  3  2019 README.txt
+```
+Copy the following folders to the Pyboard:
+* drivers:    (drivers for the sensors being used)
+* libraries:  (at the time of writing the logging library)
+* web:        (microweb server files)
+* wifi:       (a small wifi driver to reconnect the pyboard in bad wifi areas)
+* www:        (all web files i.e. javascript, css and html files)
+
+Copy the urls.py and start.py file to the pyboard. At the time of writing the sensor_manager.py file is not being used or integrated to the platform. Ensure you type the **sync** command to force files to write to file system if you are using Linux e.g.
+
+```bash
+   $/> sync
+```
+#### 3 Restart The Pyboard
+Either press the restart button on the board or unplug and re-plug the device. Your pyboard folders should now look like this:
+```bash
+/media/<USER NAME>/PYBFLASH$ ls -l
+total 34
+-rw-r--r-- 1 366 Jun  7 15:17 boot.py
+drwxr-xr-x 2 1024 Oct 10  2019 drivers
+drwxr-xr-x 3 1024 Oct 10  2019 libraries
+-rw-r--r-- 1 27 Jul 10 16:49 main.py
+-rw-r--r-- 1 2786 Jan  1  2015 pybcdc.inf
+-rw-r--r-- 1 1727 Apr 17 16:27 README.md
+-rw-r--r-- 1 698 Mar  3  2019 README.txt
+-rw-r--r-- 1 8482 Oct 10  2019 start.py
+-rw-r--r-- 1 11553 Oct 10  2019 urls.py
+drwxr-xr-x 2 1024 Oct 10  2019 web
+drwxr-xr-x 2 1024 Oct 10  2019 wifi
+drwxr-xr-x 2 1024 Oct 10  2019 www
+```
+#### 4 Import *start.py* File From The REPL
+First open the start.py file in your favorite text editor and replace the line 104:
+
+```python
+   status = myWifi.connect('Samsung-test', 'test1234')
+```
+with your own WiFi SSID nad WiFi password. Make sure you save the file to the board and restart your pyboard.
+Now open your pyboard REPL and import start.py. You should see the following:
+
+
 
 
 
