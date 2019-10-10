@@ -58,18 +58,20 @@ Now we are going to write our Python program, so open the ``main.py``
 file in a text editor.  On Windows you can use notepad, or any other editor.
 On Mac and Linux, use your favourite text editor.  With the file open you will
 see it contains 1 line
-
-`# main.py -- put your code here!`
-
+```python
+# main.py -- put your code here!
+```
 This line starts with a # character, which means that it is a *comment*.  Such
 lines will not do anything, and are there for you to write notes about your
 program.
 
 Let's add 2 lines to this ``main.py`` file, to make it look like this
 
-`# main.py -- put your code here!`
-    `import pyb`
-    `pyb.LED(4).on()`
+```python
+# main.py -- put your code here!
+    import pyb
+    pyb.LED(4).on()
+```
 
 The first line we wrote says that we want to use the ``pyb`` module.
 This module contains all the functions and classes to control the features
@@ -228,23 +230,24 @@ navigate to the pyboard's USB drive, and select that.  It should then install.
 After installing, go back to the Device Manager to find the installed pyboard,
 and see which COM port it is (eg COM4).
 More comprehensive instructions can be found in the
-`Guide for pyboard on Windows (PDF) <http://micropython.org/resources/Micro-Python-Windows-setup.pdf>`_.
+[Guide for pyboard on Windows (PDF)](http://micropython.org/resources/Micro-Python-Windows-setup.pdf).
 Please consult this guide if you are having problems installing the driver.
 
 You now need to run your terminal program.  You can use HyperTerminal if you
 have it installed, or download the free program PuTTY:
-`putty.exe <http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html>`_.
+[putty.exe](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html).
 Using your serial program you must connect to the COM port that you found in the
 previous step.  With PuTTY, click on "Session" in the left-hand panel, then click
 the "Serial" radio button on the right, then enter you COM port (eg COM4) in the
 "Serial Line" box.  Finally, click the "Open" button.
 
-Mac OS X
---------
+#Mac OS X
 
 Open a terminal and run
 
-`screen /dev/tty.usbmodem*`
+```python
+screen /dev/tty.usbmodem*
+```
 
 When you are finished and want to exit screen, type CTRL-A CTRL-\\.
 
@@ -267,10 +270,11 @@ With your serial program open (PuTTY, screen, picocom, etc) you may see a blank
 screen with a flashing cursor.  Press Enter and you should be presented with a
 MicroPython prompt, i.e. ``>>>``.  Let's make sure it is working with the obligatory test
 
-.. code-block:: python
+```python
 
     >>> print("hello pyboard!")
     hello pyboard!
+```
 
 In the above, you should not type in the ``>>>`` characters.  They are there to
 indicate that you should type the text after it at the prompt.  In the end, once
@@ -284,7 +288,7 @@ see below.
 
 Go ahead and try typing in some other commands.  For example
 
-.. code-block:: python
+```python
 
     >>> pyb.LED(1).on()
     >>> pyb.LED(2).on()
@@ -294,6 +298,7 @@ Go ahead and try typing in some other commands.  For example
     0.5
     >>> 20 * 'py'
     'pypypypypypypypypypypypypypypypypypypypy'
+```
 
 # Resetting the board
 
@@ -314,30 +319,28 @@ session, disconnecting whatever program (PuTTY, screen, etc) that you used to co
 If you are going to do a hard-reset, it's recommended to first close your serial program and eject/unmount
 the pyboard drive.
 
-.. _Top:
-
-Turning on LEDs and basic Python concepts
-=========================================
+# Turning on LEDs and basic Python concepts
 
 The easiest thing to do on the pyboard is to turn on the LEDs attached to the board. Connect the board, and log in as described in tutorial 1. We will start by turning and LED on in the interpreter, type the following
 
-.. code-block:: python
+```python
 
     >>> myled = pyb.LED(1)
     >>> myled.on()
     >>> myled.off()
+```
 
 These commands turn the LED on and off.
 
 This is all very well but we would like this process to be automated. Open the file MAIN.PY on the pyboard in your favourite text editor. Write or paste the following lines into the file. If you are new to python, then make sure you get the indentation correct since this matters!
 
-.. code-block:: python
+```python
 
     led = pyb.LED(2)
     while True:
         led.toggle()
         pyb.delay(1000)
-
+```
 When you save, the red light on the pyboard should turn on for about a second. To run the script, do a soft reset (CTRL-D). The pyboard will then restart and you should see a green light continuously flashing on and off. Success, the first step on your path to building an army of evil robots! When you are bored of the annoying flashing light then press CTRL-C at your terminal to stop it running.
 
 So what does this code do? First we need some terminology. Python is an object-oriented language, almost everything in python is a *class* and when you create an instance of a class you get an *object*. Classes have *methods* associated to them. A method (also called a member function) is used to interact with or control the object.
@@ -348,31 +351,30 @@ The first line of code creates an LED object which we have then called led. When
 
 **Exercise: Connect to the pyboard directly, create a pyb.LED object and turn it on using the on() method.**
 
-A Disco on your pyboard
------------------------
+# A Disco on your pyboard
 
 So far we have only used a single LED but the pyboard has 4 available. Let's start by creating an object for each LED so we can control each of them. We do that by creating a list of LEDS with a list comprehension.
 
-.. code-block:: python
+```python
 
     leds = [pyb.LED(i) for i in range(1,5)]
-
+```
 If you call pyb.LED() with a number that isn't 1,2,3,4 you will get an error message.
 Next we will set up an infinite loop that cycles through each of the LEDs turning them on and off.
 
-.. code-block:: python
+```python
 
     n = 0
     while True:
       n = (n + 1) % 4
       leds[n].toggle()
       pyb.delay(50)
-
+```
 Here, n keeps track of the current LED and every time the loop is executed we cycle to the next n (the % sign is a modulus operator that keeps n between 0 and 3.) Then we access the nth LED and toggle it. If you run this you should see each of the LEDs turning on then all turning off again in sequence.
 
 One problem you might find is that if you stop the script and then start it again that the LEDs are stuck on from the previous run, ruining our carefully choreographed disco. We can fix this by turning all the LEDs off when we initialise the script and then using a try/finally block. When you press CTRL-C, MicroPython generates a VCPInterrupt exception. Exceptions normally mean something has gone wrong and you can use a try: command to "catch" an exception. In this case it is just the user interrupting the script, so we don't need to catch the error but just tell MicroPython what to do when we exit. The finally block does this, and we use it to make sure all the LEDs are off. The full code is
 
-.. code-block:: python
+```python
 
     leds = [pyb.LED(i) for i in range(1,5)]
     for l in leds:
@@ -387,13 +389,12 @@ One problem you might find is that if you stop the script and then start it agai
     finally:
         for l in leds:
             l.off()
-
-The Special LEDs
-----------------
+```
+# The Special LEDs
 
 The yellow and blue LEDs are special. As well as turning them on and off, you can control their intensity using the intensity() method. This takes a number between 0 and 255 that determines how bright it is. The following script makes the blue LED gradually brighter then turns it off again.
 
-.. code-block:: python
+```python
 
     led = pyb.LED(4)
     intensity = 0
@@ -401,5 +402,123 @@ The yellow and blue LEDs are special. As well as turning them on and off, you ca
         intensity = (intensity + 1) % 255
         led.intensity(intensity)
         pyb.delay(20)
-
+```
 You can call intensity() on LEDs 1 and 2 but they can only be off or on. 0 sets them off and any other number up to 255 turns them on.
+
+# The Switch, callbacks and interrupts
+
+The pyboard has 2 small switches, labelled USR and RST.  The RST switch
+is a hard-reset switch, and if you press it then it restarts the pyboard
+from scratch, equivalent to turning the power off then back on.
+
+The USR switch is for general use, and is controlled via a Switch object.
+To make a switch object do
+
+```python
+
+    >>> sw = pyb.Switch()
+```
+Remember that you may need to type ``import pyb`` if you get an error that
+the name ``pyb`` does not exist.
+
+With the switch object you can get its status
+
+```python
+
+    >>> sw.value()
+    False
+```
+This will print ``False`` if the switch is not held, or ``True`` if it is held.
+Try holding the USR switch down while running the above command.
+
+There is also a shorthand notation to get the switch status, by "calling" the
+switch object
+
+```python
+
+    >>> sw()
+    False
+```
+# Switch callbacks
+
+The switch is a very simple object, but it does have one advanced feature:
+the ``sw.callback()`` function.  The callback function sets up something to
+run when the switch is pressed, and uses an interrupt.  It's probably best
+to start with an example before understanding how interrupts work.  Try
+running the following at the prompt
+
+```python
+
+    >>> sw.callback(lambda:print('press!'))
+```
+This tells the switch to print ``press!`` each time the switch is pressed
+down.  Go ahead and try it: press the USR switch and watch the output on
+your PC.  Note that this print will interrupt anything you are typing, and
+is an example of an interrupt routine running asynchronously.
+
+As another example try
+
+```python
+ >>> sw.callback(lambda:pyb.LED(1).toggle())
+```
+This will toggle the red LED each time the switch is pressed.  And it will
+even work while other code is running.
+
+To disable the switch callback, pass ``None`` to the callback function
+
+```python
+
+    >>> sw.callback(None)
+```
+You can pass any function (that takes zero arguments) to the switch callback.
+Above we used the ``lambda`` feature of Python to create an anonymous function
+on the fly.  But we could equally do
+
+```python
+
+    >>> def f():
+    ...   pyb.LED(1).toggle()
+    ...
+    >>> sw.callback(f)
+```
+This creates a function called ``f`` and assigns it to the switch callback.
+You can do things this way when your function is more complicated than a
+``lambda`` will allow.
+
+Note that your callback functions must not allocate any memory (for example
+they cannot create a tuple or list).  Callback functions should be relatively
+simple.  If you need to make a list, make it beforehand and store it in a
+global variable (or make it local and close over it).  If you need to do
+a long, complicated calculation, then use the callback to set a flag which
+some other code then responds to.
+
+# Technical details of interrupts
+
+Let's step through the details of what is happening with the switch
+callback.  When you register a function with ``sw.callback()``, the switch
+sets up an external interrupt trigger (falling edge) on the pin that the
+switch is connected to.  This means that the microcontroller will listen
+on the pin for any changes, and the following will occur:
+
+1. When the switch is pressed a change occurs on the pin (the pin goes
+   from low to high), and the microcontroller registers this change.
+2. The microcontroller finishes executing the current machine instruction,
+   stops execution, and saves its current state (pushes the registers on
+   the stack).  This has the effect of pausing any code, for example your
+   running Python script.
+3. The microcontroller starts executing the special interrupt handler
+   associated with the switch's external trigger.  This interrupt handler
+   get the function that you registered with ``sw.callback()`` and executes
+   it.
+4. Your callback function is executed until it finishes, returning control
+   to the switch interrupt handler.
+5. The switch interrupt handler returns, and the microcontroller is
+   notified that the interrupt has been dealt with.
+6. The microcontroller restores the state that it saved in step 2.
+7. Execution continues of the code that was running at the beginning. Apart
+   from the pause, this code does not notice that it was interrupted.
+
+The above sequence of events gets a bit more complicated when multiple
+interrupts occur at the same time.  In that case, the interrupt with the
+highest priority goes first, then the others in order of their priority.
+The switch interrupt is set at the lowest priority.
