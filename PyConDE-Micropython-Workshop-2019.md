@@ -19,6 +19,6 @@ This section is for advanced users and users who wish to get exposure to the new
 2. Light the LEDs on the board.
 3. LCD screens.
 4. [Installing your web server](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki) and getting the 'Hello World' page up and running.
-5. Make a new web page.
+5. [Make a new web page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Make-A-New-Web-Page).
 6. Get HTTPS working on the web server (experimental)
 7. Change your **Augmented Reality** page to update the Samsung logo to your own image.
