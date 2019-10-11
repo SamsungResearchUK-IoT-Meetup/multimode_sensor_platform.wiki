@@ -5,6 +5,7 @@
    * [Switches](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Switch,-callbacks-and-interrupts)
    * [Timers](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Timers)
    * [Sensor]()
+   * [Make a web page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Make-A-New-Web-Page)
 3. [Micropython Setup](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Micropython-Setup)
 4. [Sensors Page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensor-Page)
    * [Sensor Details](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensors)
