@@ -9,8 +9,8 @@ The beginners section has the following sections:
 2. [Light the LEDs](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Turning-on-LEDs-and-basic-Python-concepts) on the pyboard.
 3. [User switch on the pyboard](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Switch,-callbacks-and-interrupts)
 4. [Timers](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Timers)
-3. [Servos and motors]()
-4. [LCD screens]()
+3. [Servos and motors](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Servos)
+4. [LCD screens](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/LCD160CRv1.1)
 
 
 # Advanced Section
