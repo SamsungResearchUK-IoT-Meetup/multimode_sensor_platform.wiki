@@ -8,7 +8,7 @@ all, that's what it's all about!
 Connect your pyboard to your PC (Windows, Mac or Linux) with a micro USB cable.
 There is only one way that the cable will connect, so you can't get it wrong.
 
-.. image:: /docs/pyboard/tutorial/img/pyboard_usb_micro.jpg
+![MicroPython pyboard lite v1.0](https://store.micropython.org/media/products/PYBLITEv1_0.jpg)
 
 When the pyboard is connected to your PC it will power on and enter the start up
 process (the boot process).  The green LED should light up for half a second or
@@ -125,6 +125,8 @@ below on how to reset it.  In the worst case you might need to reflash the
 MicroPython software, but that can be done over USB.
 
 # Layout of the pyboard
+
+![MicroPython pyboard lite layout](http://micropython.org/resources/pyblitev10-pinout.jpg)
 
 The micro USB connector is on the top right, the micro SD card slot on
 the top left of the board.  There are 4 LEDs between the SD slot and
