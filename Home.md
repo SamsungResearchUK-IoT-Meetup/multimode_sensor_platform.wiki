@@ -11,6 +11,12 @@ To use MicroPython you don't have to install any IDE. There is also a guide to g
 The hardware needed for the Multimode Sensor Platform is based on the Micropython Pyboard 'D' and comes in 3 components.
 ![Hardware Architecture](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/assets/architecture/hardware-architecture-enhanced.png)
 
+1. The 'Brains' unit which contains the microprocessor, flash, ram, reset button, test button, LED, antenna, WiFi module and connector.
+2. The DIP switch connects the microprocessor to the tiles via an I2C bus. This allows the brains unit to interface to the tile sensors and PIN out's for other types of sensor for testing with.
+3. The 'tile' sensors. Our tile sensor contains a temperature, humidity and LUX light sensor.
+
+To find out more about the hardware follow the links below:
+
   1. MicroPython pyboardD [PYBD-SF2-W4F2](https://store.micropython.org/product/PYBD-SF2-W4F2) (will work with SF3 and SF6 as well)
   2. MicroPython adapter [WBUS-DIP68](https://store.micropython.org/product/WBUS-DIP68) for connecting external sensors 
   3. MicroPython SensorTile [TILE-SENSA](https://store.micropython.org/product/TILE-SENSA) with temperature, humidity, light and RGB-LED 
