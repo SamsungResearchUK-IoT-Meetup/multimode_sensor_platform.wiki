@@ -65,5 +65,14 @@ At the top of the function you will see the sensor object method calls being use
 ```
 
 You will notice that no sensor data is populated for the Doppler radar or PIR sensor. A TODO Maybe!
+So for temperature, the **temperature** method is called on the **humidityTempearture** object. Creation of the tempeartureHUmidity object happens at the start of the urls.py file like so:
+
+```
+   i2c = machine.I2C('X')
+   humidityTemperature = HDC_Sensor(i2c)
+```
+The first line creates an I2C object which knows how to use the I2C bus. This is passed into HDC_Sensor when instantiating the HDC sensor.
+
+
 To find out more about the sensor, how they connect, work and other methods that can be used with the sensors go to the [detailed sensor page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensors)
 
