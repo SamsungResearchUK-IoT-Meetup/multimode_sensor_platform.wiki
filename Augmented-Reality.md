@@ -39,7 +39,7 @@ Connected on IP: 192.168.110.210
 * There are other example files to view which are ARindex.html, ARdemo.html and ARtest-no-tracking.html.
 
 ## Augmented Reality Code
-The code for the AR display is in [urls.py](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/microserver/urls.py) which has the function ** _httpHandlerARGet(httpClient, httpResponse): ** used to handle a request to the URL path **/AR**.
+The code for the AR display is in [urls.py](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/microserver/urls.py) which has the function **httpHandlerARGet(httpClient, httpResponse)** used to handle a request to the URL path **/AR**.
 
 The function first gathers sensor data to populate strings in function calls. So for 'temperature' we would see:
 
