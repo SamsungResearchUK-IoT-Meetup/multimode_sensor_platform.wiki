@@ -1,2 +1,7 @@
 1. [Home](/)
-2. [PyCon DE Micripython Workshop](/workshop)
+2. [PyCon DE Micripython Workshop](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/PyConDE-Micropython-Workshop-2019)
+   * [Getting started with the pyboard]()
+   * [Turning on LED's]()
+   * [Switches]()
+   * [Timers]()
+   * [Sensor]()
