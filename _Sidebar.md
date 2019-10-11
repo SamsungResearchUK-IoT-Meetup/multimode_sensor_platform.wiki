@@ -5,3 +5,4 @@
    * [Switches]()
    * [Timers]()
    * [Sensor]()
+3. [Micropython Setup]()
