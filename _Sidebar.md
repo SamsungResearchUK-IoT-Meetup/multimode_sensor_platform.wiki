@@ -6,5 +6,6 @@
    * [Timers](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Timers)
    * [Sensor]()
 3. [Micropython Setup](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Micropython-Setup)
-4. [Sensors]()
+4. [Sensors Page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensor-Page)
+   * [Sensor Details](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensors)
 5. [Augmented Reality](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Augmented-Reality)
