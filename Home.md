@@ -8,7 +8,8 @@ First things first. Before cloning the repo you should setup a python virtual en
 To use MicroPython you don't have to install any IDE. There is also a guide to getting some tools installed and setup with your pyboard. The pyboard setup guide takes you through running the **repl**, installing RSHELL, copying python files and running code directly from the repl. Here is the [Micropython Setup](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Micropython-Setup) guide. You can also use minicom or picocom, if you are more familiar with these tools.
 
 ## Hardware
-The hardware needed for the Multimode Sensor Platform is as follows:
+The hardware needed for the Multimode Sensor Platform is based on the Micropython Pyboard 'D' and comes in 3 components.
+![Hardware Architecture](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/assets/architecture/hardware-architecture-enhanced.png)
 
   1. MicroPython pyboardD [PYBD-SF2-W4F2](https://store.micropython.org/product/PYBD-SF2-W4F2) (will work with SF3 and SF6 as well)
   2. MicroPython adapter [WBUS-DIP68](https://store.micropython.org/product/WBUS-DIP68) for connecting external sensors 
