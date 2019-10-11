@@ -2,7 +2,7 @@
 By now you should have the default page up and running on your microweb server.
 This section describes the sensor page displayed on the web server. Details are provided on the sensors in the [sensor page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Servos).
 
-## Sensor Web Page
+## 1. Sensor Web Page
 The sensor web page is linked from the main index.html. However you can get to the senor page from **http://(micropython IP address):8000/sensors/**. You will see a page similar to the one below:
 ![sensor web page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/assets/screenshots/sensors.png)
 
@@ -24,7 +24,7 @@ INFO:microWebSrv:Processing request HTTP Method: GET Path: /sensors Version: HTT
 DEBUG:microWebSrv:Server writing response via route handler. Response code: 200 Content Length: 597
 ```
 
-## Sensor Web Page
+## 2. Sensor Web Page
 The web page is rendered in [urls.py](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/microserver/urls.py) in the function **def _httpHandlerSensorsGet(httpClient, httpResponse)**. 
 
 You will notice a python decorator which takes a URL path (/sensors) and serves HTTP GET messages by default.
@@ -52,7 +52,7 @@ The HTML content is populated with docstring triple """. The '$s' is substituted
 	""" % (current_time, pir.pir_total(), microRadar.mr_total(), humidityTemperature.temperature(), humidityTemperature.humidity(), lightLevel.lux(), "N/A",)
 ```
 
-## Sensor Code
+## 3. Sensor Code
 At the top of the function you will see the sensor object method calls being used to get sensor data:
 
 ```python
@@ -76,3 +76,5 @@ The first line creates an I2C object which knows how to use the I2C bus. This is
 
 To find out more about the sensor, how they connect, work and other methods that can be used with the sensors go to the [detailed sensor page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensors)
 
+## 4. Augmented Reality
+The next logical section is to move onto **Augmented Reality** which is also linked from the main index.html file. On the browser the URL path is simple **/AR**. You can get to the WiKi page for [Augmented Reality here](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Augmented-Reality)
