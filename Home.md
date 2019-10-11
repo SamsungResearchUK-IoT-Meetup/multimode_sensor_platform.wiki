@@ -177,6 +177,6 @@ You will notice that the WiFi manager is still monitoring your WiFi connection. 
    >>> Wifi Manager has stopped monitoring the connection 
 ```
 
-
+Next move onto the [Sensors Page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensor-Page) to find out how this works.
 
 
