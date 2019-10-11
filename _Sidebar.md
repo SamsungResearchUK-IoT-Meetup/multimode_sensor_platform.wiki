@@ -9,3 +9,4 @@
 4. [Sensors Page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensor-Page)
    * [Sensor Details](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensors)
 5. [Augmented Reality](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Augmented-Reality)
+   *[HTTPS ot HTTP Proxy](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Setup-NGINX-HTTPS-to-HTTP-Proxy)
