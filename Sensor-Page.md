@@ -52,9 +52,18 @@ The HTML content is populated with docstring triple """. The '$s' is substituted
 	""" % (current_time, pir.pir_total(), microRadar.mr_total(), humidityTemperature.temperature(), humidityTemperature.humidity(), lightLevel.lux(), "N/A",)
 ```
 
-
 ## Sensor Code
+At the top of the function you will see the sensor object method calls being used to get sensor data:
 
+```python
 
+    temperature = humidityTemperature.temperature()
+    humidity =  humidityTemperature.humidity()
+    lux = lightLevel.lux()
+    current_time = time.localtime()[:-2]
 
+```
+
+You will notice that no sensor data is populated for the Doppler radar or PIR sensor. A TODO Maybe!
+To find out more about the sensor, how they connect, work and other methods that can be used with the sensors go to the [detailed sensor page](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Sensors)
 
