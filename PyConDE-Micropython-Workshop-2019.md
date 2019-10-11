@@ -5,7 +5,7 @@ We do split this workshop into two Parts
 # Beginner on hardware
 You are new to MicroPython or Python on hardware in general. We get you up and running very quickly.
 The beginners section has the following sections:
-1. Getting the REPL working on your board.
+1. [Getting the REPL working](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Getting-started-with-pyboard) on your board.
 2. Light the LED on the board.
 3. Servos and motors.
 4. LCD screens.
