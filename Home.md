@@ -149,6 +149,27 @@ Please note, the IP address will be dependant on your WiFi hotspot. To check the
 e.g. on this pyboard instance I would navigate to the following URL:
 **http://192.168.43.127:8000/**
 
+![status page sceen shot](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/assets/screenshots/microwebServeStatusPage.png)
+
+### 3. Stopping The Web Server
+You can easily stop the web server by calling the **Stop** method. 
+To do this from the REPL:
+
+```bash
+   >>> from start import srv
+   >>> srv.Stop()
+```
+
+### 4. Stopping The WiFi Manager
+You will notice that the WiFi manager is still monitoring your WiFi connection. This can be annoying, to stop it monitoring you can ask it to disconnect:
+
+```bash
+   >>> from start import myWifi
+   >>> myWifi.disconnect()
+   (True, 'Wifi connection disconnected')
+   >>> Wifi Manager has stopped monitoring the connection 
+```
+
 
 
 
