@@ -6,7 +6,9 @@ We do split this workshop into two Parts
 You are new to MicroPython or Python on hardware in general. We get you up and running very quickly.
 The beginners section has the following sections:
 1. [Getting the REPL working](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Getting-started-with-pyboard) on your board.
-2. [Light the LEDs]() on the board.
+2. [Light the LEDs](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Turning-on-LEDs-and-basic-Python-concepts) on the pyboard.
+3. [User switch on the pyboard](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Switch,-callbacks-and-interrupts)
+4. [Timers](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Timers)
 3. [Servos and motors]()
 4. [LCD screens]()
 
