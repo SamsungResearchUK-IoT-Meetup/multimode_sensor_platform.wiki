@@ -17,6 +17,13 @@ The sensor is mounted via the tile header onto something like the [DIP 28](https
 ### Testing The Driver
 The driver for the sensor is [here](https://github.com/SamsungResearchUK-IoT-Meetup/projects/blob/master/micropython/test-programs/tiles/hdc2080_sensor.py). The hdc2080_sensor.py file is really an enhancement to the basic micropython example code adding a few helper methods, some hardening and a few statistics. It allows you to create an object to get basic information from your Humidity and Temperature sensor. It provides methods for temperature, humidity, testing the sensor is ready and holding the max and min temperature values of values that are fetched from the board.
 
+#### First Steps
+The pyboard may have a power optimization feature enabled. You need to make sure this is disabled on the pyboard 'D' to get readings from the tile sensor. To do this type this command in the REPL before continuing with testing the sensors:
+
+```python
+   >>>   machine.Pin.board.EN_3V3.value(1)
+```
+
 #### Creating HDC2080 Sensor
 Once you have copied the file onto the board, you can create a HDC object:
 
