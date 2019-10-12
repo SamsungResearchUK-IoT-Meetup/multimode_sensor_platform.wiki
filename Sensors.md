@@ -25,7 +25,7 @@ Once you have copied the file onto the board, you can create a HDC object:
 /> repl
 >>> import machine
 >>> from hdc2080_sensor import HDC_Sensor
->>> i2c = machine.ID2C('X')
+>>> i2c = machine.I2C('X')
 >>> tempHumidity = HDC_Sensor(i2c)
 ```
 #### Getting Statistics
