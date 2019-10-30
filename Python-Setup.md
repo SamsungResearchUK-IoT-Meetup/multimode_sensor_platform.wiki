@@ -61,6 +61,7 @@ Now make sure all this works. Run your **.bashrc** file again with:
 Now you have everything installed and setup to create your python virtual environment. Lets create a project to hold all your work and set a specific python version for the project. 
 We will be using python 3. Python 3 may already be setup on your machine but not active and used. You can check this in our **prerequisites** section above.
 
+In the example below we have used *multimode_sensor_platform* as the name of the project. Please use the name you wish to call your project instead.
 Create your project using the command:
 
 ```bash
