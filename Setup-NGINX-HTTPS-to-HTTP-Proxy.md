@@ -43,7 +43,40 @@ SSL or TLS requires the setup of encryption certificates and keys. You can purch
 There is a configuration file created to get you up and running. The file is stored [here](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/ISSU15-no-augmented-reality-page/config/default).
 The configuration file for NGINX is stored within **/etc/nginx/sites-enabled**, this is where you need to copy the **default** file.
 
-Once the file is copied over, use you favourite text editor to change the values **<micropython IP address>** to the IP address of your running micropython board.
+Once the file is copied over, use you favourite text editor to change the values **micropython IP address** to the IP address of your running micropython board. This is at line number 30 and 33 and looks like:
+```bash
+# Fix the “It appears that your reverse proxy set up is broken" error.
+      proxy_pass          http://<micropython IP address>:8000;
+      proxy_read_timeout  90;
+```
+
+```bash
+     proxy_redirect      http://localhost:8000 https://<micropython IP address>:8000;
+```
+
+On your terminal window that is running your micropython application you should see the IP address being output to the screen:
+```bash
+   >>> import start
+   WiFi Manager bringing up wlan interface.
+   Trying to connect to SSID: Samsung-test
+   Retrying to connect. Trying 0 of 5's
+   Retrying to connect. Trying 1 of 5's
+   Retrying to connect. Trying 2 of 5's
+   Retrying to connect. Trying 3 of 5's
+   WiFi Manager is now monitoring the connection
+   We have a WiFi connection. Bringing up web server
+
+   To disconnect first import all objects from start.py: '>>> from start import * ' 
+   Then to disconnect do: '>>> myWifi.disconnect()' at your repl prompt
+
+   DEBUG:microWebSrv:New thread started for Function: <bound_method> and with arguments: ()
+   *** Server now running! ***
+   >>> DEBUG:microWebSrv:Server Process is now started. About to accept SOCKET incoming connections
+   Connected on IP: 192.168.43.223
+   Connected on IP: 192.168.43.223
+   Connected on IP: 192.168.43.223
+```
+Use your IP address in the NGINX configuration file. In this case I would use **192.168.43.223**
 
 You now need to activate the default configuration of NGINX. To do this the easiest way is to stop and start the service via a Linux terminal like this:
 
