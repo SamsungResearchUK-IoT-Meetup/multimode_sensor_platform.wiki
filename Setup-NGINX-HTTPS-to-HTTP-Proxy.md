@@ -85,7 +85,7 @@ You now need to activate the default configuration of NGINX. To do this the easi
    $/> sudo service nginx start
 ```
 
-If micrpython is running the microWebSrv you should be able to visit the index page by typing the IP address of your local machine on port 800. (e.g. the https://<my IP address>:8000/)
+If micrpython is running the microWebSrv you should be able to visit the index page by typing the IP address of your local machine over https. (e.g. for my machine i would have **https://192.168.43.213/**)
 
 
 
