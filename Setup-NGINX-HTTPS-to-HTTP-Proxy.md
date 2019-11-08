@@ -85,9 +85,9 @@ You now need to activate the default configuration of NGINX. To do this the easi
    $/> sudo service nginx start
 ```
 
-If micrpython is running the microWebSrv you should be able to visit the index page by typing the IP address of your local machine over https. (e.g. for my machine i would have **https://192.168.43.213/**)
+If micrpython is running the microWebSrv you should be able to visit the index page by typing the IP address of your local machine over https. (e.g. for my machine i would have ** https://192.168.43.213/ **)
 
-
+If you can see the index file you are good to go. Otherwise go back to the [setup of AR page](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Augmented-Reality) and continue with your setup.
 
 
 
