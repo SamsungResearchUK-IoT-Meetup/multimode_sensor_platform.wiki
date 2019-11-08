@@ -33,7 +33,7 @@ Connected on IP: 192.168.110.210
 
 * Print off the marker and place on a flat surface. The [marker is here](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/assets/AR/HIRO.jpg).
 
-* Navigate to the URL **https://<my-host-ip-address/AR**. The domain has a self signing certificate - so accept the browser warning and allow the page to access your camera. If you move the camera to the marker you should see some rendered content on an AR display. (see image below)
+* Navigate to the URL **https://my-host-ip-address/AR**. The domain has a self signing certificate - so accept the browser warning and allow the page to access your camera. If you move the camera to the marker you should see some rendered content on an AR display. (see image below)
 ![AR Screen Shot](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/blob/master/assets/screenshots/AR-screenshot.png)
 
 * There are other example files to view which are ARindex.html, ARdemo.html and ARtest-no-tracking.html.
