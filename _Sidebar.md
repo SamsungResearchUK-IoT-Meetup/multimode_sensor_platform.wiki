@@ -1,5 +1,5 @@
 1. [Home](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki)
-2. [PyCon DE Micripython Workshop](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/PyConDE-Micropython-Workshop-2019)
+2. [Getting Started - Workshop](/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/PyConDE-Micropython-Workshop-2019)
    * [Getting started with the pyboard](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Getting-started-with-pyboard)
    * [Turning on LED's](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Turning-on-LEDs-and-basic-Python-concepts)
    * [Switches](https://github.com/SamsungResearchUK-IoT-Meetup/multimode_sensor_platform/wiki/Switch,-callbacks-and-interrupts)
