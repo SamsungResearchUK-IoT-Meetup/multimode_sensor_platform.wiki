@@ -16,6 +16,33 @@ We assume you are running a typical linux distribution. We are using:
 
 
 ## Installing Your Virtual Environment
+Now that Python 2.7 is end of life we are going to use pip3 to install the tool 'virtualenv' and 'virtualenvwrapper'. This is slightly more convoluted but still fairly straight forward.
+Make sure you have the '**pip**' tool for python 3 installed. Pip is used to install python packages:
+
+```bash
+   $/> sudo apt install python3-pip
+```
+To verify you have **pip3** installed for python3 do:
+```bash
+   $/> pip3 --version
+pip 9.0.1 from /usr/lib/python3/dist-packages (python 3.6)
+
+It should say that it's installed for python 3.6. 
+Next install virtualenv via pip3:
+```bash
+   $/> pip3 install virtualenv
+```
+To see where it's installed virtualenv in your machine do:
+```bash
+   $/> which virtualenv
+   /home/nherriot/.local/bin/virtualenv
+```
+Notice it's installed into your home directory under **~/.local/bin/**
+Next install **virtualenvwrapper** with:
+```bash
+   $/> pip3 install virtualenvwrapper
+```
+
 To install your virtual environment tools do:
 
 ```bash
@@ -28,27 +55,31 @@ For this we have created a **virtual environment** directory where our projects 
 First create a directory to hold your virtual environments:
 
 ```bash
-   $/> mkdir virutalenv
+   $/> mkdir virtualenv
 ```
 
 In your **.bashrc** file add the following lines. Make sure you replace **<your-home-dir>** with the home dir on your machine.
 
 ```bash
-
-# Added to get virtualenvwrapper working properly. 
+# Added to get virtualenvwrapper configured. 
 # See: https://virtualenvwrapper.readthedocs.io/en/latest/
 
+# Added to force virtualenv to use python3
+export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
+
 # My machine has virtual environments here.
-export WORKON_HOME=/home/<your-home-dir>/virtalenv
+export WORKON_HOME=/home/<your home directory>/virtualenv
 
 # Where projects will reside. I have my projects also in my virtual environment
-export PROJECT_HOME=/home/<your-home-dir>/virtalenv
+export PROJECT_HOME=/home/<your home directory/virtualenv
 
-# I've gone for a generic virtualenvwrapper and not down to individual user so my virtualenvwrapper 
-# lives in here. If you have gone through the 'user' route you would have put it here: 
+# Where the virtualenv binary file lives after installation
+export VIRTUALENVWRAPPER_VIRTUALENV=/home/<your home directory>/.local/bin/virtualenv
+
+# Following instructions to install virtualenv and virtualenv wrapper with python3 and pip3 
+# the virtualenvwrapper script now lives here: 
 # source $HOME/.local/bin/virtualenvwrapper.sh
-
-source /usr/local/bin/virtualenvwrapper.sh
+source ~/.local/bin/virtualenvwrapper.sh
 ```
 
 Now make sure all this works. Run your **.bashrc** file again with:
