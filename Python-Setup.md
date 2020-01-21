@@ -43,12 +43,6 @@ Next install **virtualenvwrapper** with:
    $/> pip3 install virtualenvwrapper
 ```
 
-To install your virtual environment tools do:
-
-```bash
-   $/>  sudo pip install virtualenvwrapper
-```
-
 ## Setup Your Local Directory and Environment Variables
 Your virtual environment is really a separate directory with a local python distribution in the directory you create for your project. Each project will have it's local copy of python and the libraries and packages it uses. Hence never mixing up with other packages and libraries in other projects.
 For this we have created a **virtual environment** directory where our projects and virtual environments go.
@@ -57,11 +51,17 @@ First create a directory to hold your virtual environments:
 ```bash
    $/> mkdir virtualenv
 ```
+Next we need to update our environment variables so that when you use a terminal window it knows about your virtual environment settings. We are going to add lines to:
+1. Tell your terminal to now use python3 to create virtual environments.
+2. Tell your terminal session where your virtual environment is.
+3. Tell your terminal session where you want projects stored.
+4. Tell virtualenvwrapper where your virtualenv binary file is.
+5. Execute the virtualenvwrapper script.
 
 In your **.bashrc** file add the following lines. Make sure you replace **<your-home-dir>** with the home dir on your machine.
 
 ```bash
-# Added to get virtualenvwrapper configured. 
+# Added to get virtualenvwrapper working properly. 
 # See: https://virtualenvwrapper.readthedocs.io/en/latest/
 
 # Added to force virtualenv to use python3
@@ -71,7 +71,7 @@ export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3
 export WORKON_HOME=/home/<your home directory>/virtualenv
 
 # Where projects will reside. I have my projects also in my virtual environment
-export PROJECT_HOME=/home/<your home directory/virtualenv
+export PROJECT_HOME=/home/<your home directory>/virtualenv
 
 # Where the virtualenv binary file lives after installation
 export VIRTUALENVWRAPPER_VIRTUALENV=/home/<your home directory>/.local/bin/virtualenv
@@ -81,7 +81,7 @@ export VIRTUALENVWRAPPER_VIRTUALENV=/home/<your home directory>/.local/bin/virtu
 # source $HOME/.local/bin/virtualenvwrapper.sh
 source ~/.local/bin/virtualenvwrapper.sh
 ```
-
+**Note:** Make sure you replace **<your home directory>** with the name of your home directory! :-)
 Now make sure all this works. Run your **.bashrc** file again with:
 
 ```bash
@@ -96,7 +96,7 @@ In the example below we have used *multimode_sensor_platform* as the name of the
 Create your project using the command:
 
 ```bash
-   $/> mkvirtualenv --python=/usr/bin/python3.6 multimode_sensor_platform
+   $/> mkvirtualenv multimode_sensor_platform
    Running virtualenv with interpreter /usr/bin/python3.6
    Using base prefix '/usr'
    New python executable in /home/nherriot/virtalenv/multimode_sensor_platform/bin/python3.6
