@@ -22,23 +22,31 @@ Make sure you have the '**pip**' tool for python 3 installed. Pip is used to ins
 ```bash
    $/> sudo apt install python3-pip
 ```
+
 To verify you have **pip3** installed for python3 do:
+
 ```bash
    $/> pip3 --version
 pip 9.0.1 from /usr/lib/python3/dist-packages (python 3.6)
+```
 
 It should say that it's installed for python 3.6. 
 Next install virtualenv via pip3:
+
 ```bash
    $/> pip3 install virtualenv
 ```
+
 To see where it's installed virtualenv in your machine do:
+
 ```bash
    $/> which virtualenv
    /home/nherriot/.local/bin/virtualenv
 ```
+
 Notice it's installed into your home directory under **~/.local/bin/**
 Next install **virtualenvwrapper** with:
+
 ```bash
    $/> pip3 install virtualenvwrapper
 ```
